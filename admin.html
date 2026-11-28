@@ -12,7 +12,8 @@
   <link rel="stylesheet" href="admin.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="presence.js" defer></script>
-  <script src="admin.js?v=20261119-1" defer></script>
+  <script src="company-products-admin.js?v=20261129-1" defer></script>
+  <script src="admin.js?v=20261129-4" defer></script>
 </head>
 <body>
   <section id="admin-login" class="login-page">
@@ -55,6 +56,7 @@
           <p class="nav-section-title">OVERVIEW</p>
           <a href="#overview" class="admin-nav-link active" data-view="overview" data-filter="all" data-title="Dashboard Overview"><span class="nav-symbol">▦</span><span>Dashboard Overview</span></a>
         </div>
+        <div class="nav-section"><p class="nav-section-title">COMPANY MANAGEMENT</p><a href="#company-products" class="admin-nav-link" data-view="company-products" data-title="Company Products"><span class="nav-symbol">✦</span><span>Company Products</span></a></div>
         <div class="nav-section">
           <p class="nav-section-title">FINANCE MANAGEMENT</p>
           <a href="#transactions" class="admin-nav-link" data-view="finance-transactions" data-title="All Transactions"><span class="nav-symbol">⇄</span><span>All Transactions</span></a>
@@ -146,7 +148,17 @@
           <p id="list-message" class="list-message" role="status" aria-live="polite"></p>
           <div id="listing-list" class="listing-list"><div class="empty-state">Loading listing submissions…</div></div>
         </section>
-        <section id="verification-workspace" class="listing-workspace" hidden><div class="workspace-heading"><div><span class="eyebrow">SECURE DOCUMENT REVIEW</span><h2 id="verification-section-title">ID Verification</h2><p>Review private documents and update the user's verification status.</p></div><div class="verification-controls"><label class="filter-control">Filter by status<select id="verification-filter"><option value="pending_review">Pending review</option><option value="all">All submissions</option><option value="approved">Verified</option><option value="rejected">Needs resubmission</option></select></label><button type="button" class="button button-secondary" id="refresh-verifications">↻ Refresh</button></div></div><p id="verification-message" class="list-message" role="status" aria-live="polite">Loading verification submissions…</p><div id="verification-list" class="listing-list"><div class="empty-state">Loading secure submissions…</div></div></section>
+<section id="company-products-workspace" class="listing-workspace" hidden>
+<div class="workspace-heading"><div><span class="eyebrow">NEXA-OWNED CATALOGUE</span><h2>Company Products</h2><p>Products added here appear automatically in their matching category.</p></div><button id="company-product-new" class="button button-primary" type="button">＋ Add Product</button></div>
+<form id="company-product-form" class="company-product-form" hidden><h3 id="company-product-form-title">Add Product</h3><input id="cp-id" type="hidden"><div class="edit-fields">
+<label>Category<select id="cp-category" required><option>Website</option><option>Software</option><option>Social Account</option><option>Tools</option></select></label>
+<label>Product name<input id="cp-name" maxlength="160" required></label><label>Price<input id="cp-price" type="number" min="0" step="0.01" required></label>
+<label>Currency<select id="cp-currency"><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="BDT">BDT</option></select></label>
+<label class="edit-summary-field">Short description<input id="cp-short" maxlength="240" required></label><label class="edit-summary-field">Full description<textarea id="cp-description" rows="4" required></textarea></label>
+<label class="edit-summary-field">Features (one per line)<textarea id="cp-features" rows="4"></textarea></label><label>Product image<input id="cp-image" type="file" accept="image/*"></label>
+<div class="company-upload-preview"><img id="cp-preview" alt="Product preview" hidden><small id="cp-image-note">Cloudinary image upload · Nexa company products</small></div></div>
+<p id="cp-form-message" class="list-message" role="status"></p><div class="edit-form-actions"><button id="cp-cancel" type="button" class="button button-secondary">Cancel</button><button id="cp-save" type="submit" class="button button-primary">Save Product</button></div></form>
+<p id="cp-list-message" class="list-message" role="status"></p><div id="cp-list" class="listing-list"></div></section>        <section id="verification-workspace" class="listing-workspace" hidden><div class="workspace-heading"><div><span class="eyebrow">SECURE DOCUMENT REVIEW</span><h2 id="verification-section-title">ID Verification</h2><p>Review private documents and update the user's verification status.</p></div><div class="verification-controls"><label class="filter-control">Filter by status<select id="verification-filter"><option value="pending_review">Pending review</option><option value="all">All submissions</option><option value="approved">Verified</option><option value="rejected">Needs resubmission</option></select></label><button type="button" class="button button-secondary" id="refresh-verifications">↻ Refresh</button></div></div><p id="verification-message" class="list-message" role="status" aria-live="polite">Loading verification submissions…</p><div id="verification-list" class="listing-list"><div class="empty-state">Loading secure submissions…</div></div></section>
         <section id="finance-transactions-workspace" class="listing-workspace" hidden>
           <div class="workspace-heading"><div><span class="eyebrow">SHARED WALLET LEDGER</span><h2>Marketplace Payments</h2><p>One transaction record shared by buyer and seller. Confirm the buyer payment to credit the seller's Pending wallet balance.</p></div><button type="button" id="refresh-finance-transactions" class="button button-secondary">↻ Refresh</button></div>
           <p id="finance-transactions-message" class="list-message" role="status" aria-live="polite">Loading marketplace payments…</p>
