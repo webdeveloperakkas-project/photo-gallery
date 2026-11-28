@@ -91,7 +91,7 @@
     detailCategory.textContent = copy.label;
     detailType.textContent = copy.title;
     detailTitle.textContent = product.name || "Company product";
-    if (detailSummary) detailSummary.textContent = product.shortDescription || "";
+    if (detailSummary) detailSummary.textContent = product.short_description || "";
     if (detailCover) { detailCover.textContent = product.image_url ? "" : (product.name || "N").trim().slice(0, 2).toUpperCase(); detailCover.style.backgroundImage = product.image_url ? `url("${product.image_url}")` : ""; detailCover.style.backgroundSize = "cover"; detailCover.style.backgroundPosition = "center"; }
     if (detailPreviewLabel) detailPreviewLabel.textContent = "NEXA COMPANY PRODUCT";
 
