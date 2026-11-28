@@ -203,10 +203,13 @@
     $("listing-workspace").hidden=!isListingView;
     $("verification-workspace").hidden=!isVerificationView;
     $("finance-transactions-workspace").hidden=!isFinanceView;
-    $("coming-soon-view").hidden=isVerificationView||isFinanceView||!Boolean(viewCopy[view]);
+    const companyView=view==="company-products";
+    $("company-products-workspace").hidden=!companyView;
+    $("coming-soon-view").hidden=companyView||isVerificationView||isFinanceView||!Boolean(viewCopy[view]);
     if(viewCopy[view]){$("coming-soon-title").textContent=viewCopy[view][0];$("coming-soon-description").textContent=viewCopy[view][1];}
     if(isVerificationView){$("verification-filter").value="pending_review";loadVerifications(view==="seller-id"?"identity":"address");}
     if(isFinanceView)loadFinanceTransactions();
+    if(companyView)window.nexaLoadCompanyProducts?.();
     if(isListingView){
       $("listing-section-title").textContent=view==="overview"?"Recent Listing Submissions":title;
       $("status-filter").value=filter;
