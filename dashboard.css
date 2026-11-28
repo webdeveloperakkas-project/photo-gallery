@@ -646,3 +646,28 @@ body{margin:0;background:var(--tb-bg);color:var(--tb-ink);font-family:Arial,Helv
 @media(max-width:900px){.company-products-intro{padding:28px}.company-detail-layout{grid-template-columns:minmax(0,1fr) 250px}.company-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.company-products-page{padding-bottom:12px}.company-products-intro{min-height:0;margin:13px 0 27px;padding:25px 22px}.company-products-intro-art{display:none}.company-products-intro h2{font-size:26px}.company-products-heading{align-items:flex-start;flex-direction:column}.company-products-heading h2,.company-catalog-heading h2{font-size:20px}.company-category-grid{grid-template-columns:1fr;gap:11px}.company-category-card{min-height:112px;padding:17px}.company-category-icon{flex-basis:55px;width:55px;height:55px;border-radius:14px}.company-category-icon svg{width:31px;height:31px}.company-category-copy b{font-size:16px}.company-catalog-panel{margin-top:22px;padding:17px}.company-catalog-heading{align-items:flex-start}.company-product-grid{grid-template-columns:1fr}.company-product-empty{min-height:220px}.company-detail-topline{align-items:flex-start;flex-direction:column}.company-detail-layout{grid-template-columns:1fr}.company-detail-cover{min-height:165px}.company-detail-content{padding:20px}.company-detail-content h2{font-size:21px}.company-detail-purchase{position:static}.company-spec-grid{gap:8px}}
 @media(prefers-reduced-motion:reduce){.company-category-card,.company-category-arrow{transition:none}}
+
+
+/* Four primary Company Products categories and compact product-logo cards. */
+.company-category-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.company-category-card{min-height:176px;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:13px;padding:20px}
+.company-category-icon{flex-basis:58px;width:58px;height:58px}
+.company-category-copy{gap:6px}
+.company-category-copy b{font-size:16px}
+.company-category-copy small{font-size:10px;line-height:1.6}
+.company-category-arrow{position:absolute;right:17px;top:17px}
+.company-icon-software{background:linear-gradient(145deg,#e9eaff,#d9dcff);color:#5962b7}
+.company-icon-social{background:linear-gradient(145deg,#fce9f2,#f8d6e7);color:#b34c83}
+.company-icon-tools{background:linear-gradient(145deg,#fff0e2,#ffdfc0);color:#b66b2e}
+.company-product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.company-product-card{display:flex;align-items:center;gap:12px;min-width:0;min-height:104px;padding:14px;border:1px solid #e5eeeb;border-radius:14px;background:#fff;text-align:left;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.company-product-card:hover,.company-product-card:focus-visible{transform:translateY(-2px);border-color:#9bd9ce;box-shadow:0 10px 22px rgba(20,112,100,.09);outline:none}
+.company-product-logo{display:grid;place-items:center;flex:0 0 49px;width:49px;height:49px;overflow:hidden;border:1px solid #e4f0ec;border-radius:13px;background:linear-gradient(145deg,#e6f8f3,#d4f0e8);color:#118c80;font:800 15px Manrope,sans-serif}
+.company-product-logo img{width:100%;height:100%;object-fit:contain}
+.company-product-card-copy{display:flex;flex:1;flex-direction:column;gap:5px;min-width:0}
+.company-product-card-copy b{overflow:hidden;color:#23443e;font:800 12px Manrope,sans-serif;text-overflow:ellipsis;white-space:nowrap}
+.company-product-card-copy small{display:-webkit-box;overflow:hidden;color:#82918d;font-size:9px;line-height:1.5;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.company-product-card-arrow{align-self:flex-start;color:#159d92;font-size:14px}
+.company-product-empty{grid-column:1/-1}
+@media(max-width:1050px){.company-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.company-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.company-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.company-category-card{min-height:151px;padding:15px}.company-category-icon{flex-basis:49px;width:49px;height:49px}.company-category-copy b{font-size:14px}.company-category-copy small{font-size:9px}.company-category-arrow{right:12px;top:12px}.company-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.company-product-card{min-height:90px;gap:8px;padding:10px}.company-product-logo{flex-basis:39px;width:39px;height:39px;border-radius:10px}.company-product-card-copy b{font-size:10px}.company-product-card-copy small{font-size:8px}}
