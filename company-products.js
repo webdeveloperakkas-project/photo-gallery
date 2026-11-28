@@ -31,7 +31,7 @@
 
   // Keep empty until real company-owned products are ready to publish.
   // Each future item: { id, category, name, shortDescription, description, logo, price, features, specifications }
-  const companyProducts = [];
+  let companyProducts = [];
 
   let selectedCategory = "Website";
 
@@ -42,7 +42,7 @@
   const scrollTo = element => element.scrollIntoView({ behavior: "smooth", block: "start" });
 
   const renderProducts = category => {
-    const products = companyProducts.filter(product => product.category === category);
+    const products = companyProducts.filter(product => product.category === category).sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
     catalogCount.textContent = products.length + (products.length === 1 ? " product" : " products");
 
     if (!products.length) {
@@ -57,8 +57,8 @@
 
     productGrid.innerHTML = products.map(product => `
       <button class="company-product-card" type="button" data-company-product-id="${escapeHTML(product.id)}">
-        <span class="company-product-logo">${product.logo ? `<img src="${escapeHTML(product.logo)}" alt="">` : escapeHTML((product.name || "N").trim().slice(0, 2).toUpperCase())}</span>
-        <span class="company-product-card-copy"><b>${escapeHTML(product.name)}</b><small>${escapeHTML(product.shortDescription)}</small></span>
+        <span class="company-product-logo">${product.image_url ? `<img src="${escapeHTML(product.image_url)}" alt="">` : escapeHTML((product.name || "N").trim().slice(0, 2).toUpperCase())}</span>
+        <span class="company-product-card-copy"><b>${escapeHTML(product.name)}</b><small>${escapeHTML(product.short_description)}</small></span>
         <span class="company-product-card-arrow" aria-hidden="true">↗</span>
       </button>`).join("");
 
@@ -92,11 +92,11 @@
     detailType.textContent = copy.title;
     detailTitle.textContent = product.name || "Company product";
     if (detailSummary) detailSummary.textContent = product.shortDescription || "";
-    if (detailCover) detailCover.textContent = product.logo ? "" : (product.name || "N").trim().slice(0, 2).toUpperCase();
+    if (detailCover) { detailCover.textContent = product.image_url ? "" : (product.name || "N").trim().slice(0, 2).toUpperCase(); detailCover.style.backgroundImage = product.image_url ? `url("${product.image_url}")` : ""; detailCover.style.backgroundSize = "cover"; detailCover.style.backgroundPosition = "center"; }
     if (detailPreviewLabel) detailPreviewLabel.textContent = "NEXA COMPANY PRODUCT";
 
     const about = document.querySelector(".company-detail-block p");
-    if (about) about.textContent = product.description || product.shortDescription || "Product information will be published here.";
+    if (about) about.textContent = product.description || product.short_description || "Product information will be published here.";
     const featureList = document.querySelector(".company-detail-block ul");
     if (featureList) {
       const features = Array.isArray(product.features) ? product.features : [];
@@ -105,7 +105,7 @@
         : "<li>Product features will be announced.</li>";
     }
     const price = document.querySelector(".company-purchase-price b");
-    if (price) price.textContent = product.price || "To be announced";
+    if (price) price.textContent = (product.currency || "USD") + " " + Number(product.price || 0).toLocaleString(undefined,{maximumFractionDigits:2});
 
     catalogPanel.hidden = true;
     detailPanel.hidden = false;
@@ -127,6 +127,14 @@
   };
 
   categoryButtons.forEach(button => button.addEventListener("click", () => openCategory(button.dataset.companyCategory)));
+  const SUPABASE_URL = "https://hguwdcmwqcpswyxtskcb.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_NLm2aSYg_j-zzRNSU-86gQ_Oj-xyHr2";
+  const db = window.supabase?.createClient(SUPABASE_URL, SUPABASE_KEY);
+  if (db) db.from("company_products").select("*").order("created_at", {ascending:false}).then(({data,error}) => {
+    if (error) { console.error("Could not load Nexa company products:", error.message); return; }
+    companyProducts = data || [];
+    if (!catalogPanel.hidden) renderProducts(selectedCategory);
+  });
   document.getElementById("company-back-categories")?.addEventListener("click", backToCategories);
   document.getElementById("company-back-catalog")?.addEventListener("click", backToCatalog);
 })();
