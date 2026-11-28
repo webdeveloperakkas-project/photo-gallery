@@ -14,6 +14,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="presence.js" defer></script>
   <script src="dashboard.js?v=20261119-3" defer></script>
+  <script src="company-products.js?v=20261129-1" defer></script>
 <script src="footer.js?v=20261118-2" defer></script></head>
 <body>
   <div class="nexa-layout">
@@ -32,6 +33,7 @@
           <a class="nav-link" href="#my-listings-section" data-section="my-listings-section"><span class="nav-symbol">▤</span>My Listings</a>
           <a class="nav-link" href="#saved-assets-section" data-section="saved-assets-section"><span class="nav-symbol">♡</span>Saved Assets</a>
           <a class="nav-link" href="#my-purchases-section" data-section="my-purchases-section"><span class="nav-symbol">🛍</span>My Purchases</a>
+          <a class="nav-link" href="#company-products-section" data-section="company-products-section"><span class="nav-symbol">✦</span>Buy Company Products</a>
         </div>
         <div class="nav-section">
           <p class="nav-section-title">FINANCE</p>
@@ -185,6 +187,62 @@
 </section>
         <section id="saved-assets-section" class="page-section"><div class="section-page-header"><div class="account-back-row"><a class="back-link dashboard-back-link" href="#dashboard-section" data-section="dashboard-section"><span aria-hidden="true">←</span> Back to Dashboard</a></div><div class="section-heading"><div><span class="eyebrow">YOUR SHORTLIST</span><h1>Saved Assets</h1><p>Keep track of digital assets you may want to purchase.</p></div></div></div><div class="marketplace-empty"><span>♡</span><b>No saved assets yet</b><p>Assets you save from the marketplace will appear here.</p></div></section>
         <section id="my-purchases-section" class="page-section"><div class="section-page-header"><div class="account-back-row"><a class="back-link dashboard-back-link" href="#dashboard-section" data-section="dashboard-section"><span aria-hidden="true">←</span> Back to Dashboard</a></div><div class="section-heading"><div><span class="eyebrow">BUYER WORKSPACE</span><h1>My Purchases</h1><p>Track the digital assets you are purchasing or have purchased.</p></div></div></div><div class="marketplace-empty"><span>🛍</span><b>No purchases yet</b><p>Your purchase activity will appear here.</p></div></section>
+        <section id="company-products-section" class="page-section">
+          <div class="company-products-page">
+            <div class="section-page-header">
+              <div class="account-back-row"><a class="back-link dashboard-back-link" href="#dashboard-section" data-section="dashboard-section"><span aria-hidden="true">←</span> Back to Dashboard</a></div>
+              <div class="section-heading"><div><span class="eyebrow">EXCLUSIVE COMPANY COLLECTION</span><h1>Buy Company Products<span class="company-heading-period">.</span></h1><p>Explore digital products developed and owned by Nexa.</p></div></div>
+            </div>
+
+            <div class="company-products-intro">
+              <div class="company-products-intro-copy"><span class="company-products-kicker">BUILT BY NEXA</span><h2>Ideas built into useful digital products.</h2><p>Discover websites and software products created by our own team. Every product is presented with clear details before you decide to purchase.</p></div>
+              <div class="company-products-intro-art" aria-hidden="true"><span class="company-art-orbit orbit-a"></span><span class="company-art-orbit orbit-b"></span><span class="company-art-core">N<span>.</span></span><span class="company-art-chip chip-web">WEBSITE</span><span class="company-art-chip chip-saas">SAAS</span></div>
+            </div>
+
+            <div class="company-products-heading"><div><span class="eyebrow">EXPLORE OUR COLLECTION</span><h2>Choose a product category</h2><p>Select a category to view products available from Nexa.</p></div><span class="company-owned-label"><span></span> Company owned</span></div>
+
+            <div class="company-category-grid" id="company-category-grid">
+              <button class="company-category-card" type="button" data-company-category="Website" aria-pressed="false">
+                <span class="company-category-icon company-icon-website"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="29" rx="5"></rect><path d="M6 16h36M13 12h.1M18 12h.1M23 12h.1M18 42h12M24 37v5"></path></svg></span>
+                <span class="company-category-copy"><b>Websites</b><small>Ready-to-use websites and digital web properties developed by Nexa.</small></span>
+                <span class="company-category-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="company-category-card" type="button" data-company-category="SaaS" aria-pressed="false">
+                <span class="company-category-icon company-icon-saas"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="9"></rect><path d="M16 18h16M16 24h10M16 30h13M33 29l3 3 5-6"></path></svg></span>
+                <span class="company-category-copy"><b>SaaS Products</b><small>Software tools and subscription-based products built by our team.</small></span>
+                <span class="company-category-arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
+
+            <section class="company-catalog-panel" id="company-catalog-panel" hidden>
+              <div class="company-catalog-heading"><div><button class="company-back-button" id="company-back-categories" type="button">← All categories</button><span class="eyebrow">NEXA COMPANY COLLECTION</span><h2 id="company-catalog-title">Websites</h2><p id="company-catalog-description">Explore products in this category.</p></div><span class="company-catalog-count" id="company-catalog-count">0 products</span></div>
+              <div class="company-product-grid" id="company-product-grid">
+                <article class="company-product-empty">
+                  <span class="company-empty-icon">✦</span><h3>Our collection is taking shape</h3><p>New Nexa-developed products will appear here as soon as they are ready to purchase.</p>
+                  <button type="button" class="company-preview-link" id="company-preview-details">Preview product details layout <span>→</span></button>
+                </article>
+              </div>
+            </section>
+
+            <section class="company-product-detail" id="company-product-detail" hidden aria-labelledby="company-detail-title">
+              <div class="company-detail-topline"><button type="button" class="company-back-button" id="company-back-catalog">← Back to products</button><span class="company-detail-preview-label">DESIGN PREVIEW · NOT A LIVE LISTING</span></div>
+              <div class="company-detail-layout">
+                <div class="company-detail-main">
+                  <div class="company-detail-cover"><span class="company-detail-cover-mark">N<span>.</span></span><span class="company-detail-cover-caption">YOUR PRODUCT PREVIEW</span></div>
+                  <div class="company-detail-content"><span class="company-detail-category" id="company-detail-category">WEBSITE</span><h2 id="company-detail-title">Company product name</h2><p class="company-detail-summary">A clear product introduction will appear here, explaining what the product does and who it is designed for.</p>
+                    <div class="company-detail-block"><h3>About this product</h3><p>Product overview, purpose and the value it provides to customers will be displayed in this section.</p></div>
+                    <div class="company-detail-block"><h3>Key features</h3><ul><li>Feature and capability overview</li><li>What is included with the purchase</li><li>Support, updates and delivery information</li></ul></div>
+                    <div class="company-detail-block"><h3>Product specifications</h3><div class="company-spec-grid"><span>Product type<b id="company-detail-type">Website</b></span><span>Developer<b>Nexa</b></span><span>Ownership<b>Company owned</b></span><span>Availability<b>Coming soon</b></span></div></div>
+                  </div>
+                </div>
+                <aside class="company-detail-purchase"><span class="company-purchase-label">PURCHASE SUMMARY</span><h3>Get this product</h3><p>Product price and purchase terms will be shown here.</p><div class="company-purchase-price">Price <b>To be announced</b></div><button type="button" class="company-buy-button" disabled>Buy Now</button><small>Purchases will be enabled after the product catalogue and payment system are connected.</small><div class="company-purchase-trust"><span>✓</span><p>Clear product information<br>Company-owned products</p></div></aside>
+              </div>
+            </section>
+
+            <div class="company-products-footnote"><span>ⓘ</span><p><b>Buying directly from Nexa</b> — These products are developed and owned by Nexa. They are separate from third-party listings in the Marketplace.</p></div>
+          </div>
+        </section>
+
         <section id="wallet-section" class="page-section">
           <div class="section-page-header"><div class="account-back-row"><a class="back-link dashboard-back-link" href="#dashboard-section" data-section="dashboard-section"><span aria-hidden="true">←</span> Back to Dashboard</a></div><div class="section-heading"><div><span class="eyebrow">MY FUND</span><h1>My Wallet</h1><p>Track your earnings, pending payments and withdrawable balances for each payout wallet.</p></div></div></div>
           <div class="wallet-summary-grid" id="wallet-summary-grid" aria-live="polite">
