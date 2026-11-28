@@ -20,5 +20,5 @@ drop policy if exists "Company products are publicly readable" on public.company
 create policy "Company products are publicly readable" on public.company_products for select using (true);
 drop policy if exists "Nexa admins manage company products" on public.company_products;
 create policy "Nexa admins manage company products" on public.company_products for all to authenticated
-using ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin')
-with check ((auth.jwt() -> 'app_metadata' ->> 'role') = 'admin');
+using (public.is_admin())
+with check (public.is_admin());
